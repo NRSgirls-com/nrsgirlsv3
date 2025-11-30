@@ -1,80 +1,102 @@
 import Head from 'next/head';
 import Link from 'next/link';
+import Header from '../components/Header';
+import DJSlotsGrid from '../components/DJSlotsGrid';
+import PerformerGrid from '../components/PerformerGrid';
+import { colors } from '../styles/theme';
 
 export default function Home() {
   return (
     <>
       <Head>
-        <title>NRSgirls - DJ & Performer Platform</title>
-        <meta name="description" content="Premium DJ content platform" />
+        <title>NRSgirls.com - Where Rhythm meets Seduction | Live DJ & Webcam Platform</title>
+        <meta name="description" content="NRSgirls.com - Adult webcam platform with live DJ streaming. Where Rhythm meets Seduction." />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="icon" href="/favicon.ico" />
       </Head>
-      <main style={styles.main}>
-        <div style={styles.container}>
-          <h1 style={styles.title}>Welcome to NRSgirls</h1>
-          <p style={styles.description}>
-            Premium DJ content and performer platform with privacy-first features
-          </p>
-          <div style={styles.buttonContainer}>
-            <Link href="/pricing" style={styles.button}>
-              View Pricing
-            </Link>
-            <Link href="/account" style={styles.buttonSecondary}>
-              My Account
-            </Link>
+
+      <div style={styles.page}>
+        <Header />
+
+        <main style={styles.main}>
+          <div style={styles.contentWrapper}>
+            {/* Left Sidebar - DJ Slots */}
+            <aside style={styles.sidebar}>
+              <DJSlotsGrid />
+            </aside>
+
+            {/* Main Content - Performer Grid */}
+            <section style={styles.performerSection}>
+              <PerformerGrid />
+            </section>
           </div>
-        </div>
-      </main>
+        </main>
+
+        <footer style={styles.footer}>
+          <div style={styles.footerContent}>
+            <p style={styles.footerText}>
+              NRSgirls.com - A Division of NRS Group of Fresno (NRSENTDI)
+            </p>
+            <p style={styles.footerLinks}>
+              <Link href="/privacy" style={styles.footerLink}>Privacy Policy</Link>
+              {' | '}
+              <Link href="/terms" style={styles.footerLink}>Terms of Service</Link>
+              {' | '}
+              <Link href="/enrollment" style={styles.footerLink}>Become a Performer</Link>
+            </p>
+          </div>
+        </footer>
+      </div>
     </>
   );
 }
 
 const styles = {
-  main: {
+  page: {
     minHeight: '100vh',
     display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#0f0f0f',
-    color: '#ffffff',
+    flexDirection: 'column',
+    backgroundColor: colors.background,
   },
-  container: {
-    textAlign: 'center',
-    padding: '2rem',
+  main: {
+    flex: 1,
+    padding: '1rem',
   },
-  title: {
-    fontSize: '3rem',
-    marginBottom: '1rem',
-  },
-  description: {
-    fontSize: '1.25rem',
-    marginBottom: '2rem',
-    color: '#cccccc',
-  },
-  buttonContainer: {
+  contentWrapper: {
+    maxWidth: '1400px',
+    margin: '0 auto',
     display: 'flex',
     gap: '1rem',
-    justifyContent: 'center',
-    flexWrap: 'wrap',
   },
-  button: {
-    padding: '1rem 2rem',
-    backgroundColor: '#0070f3',
-    color: '#ffffff',
-    textDecoration: 'none',
-    borderRadius: '0.5rem',
-    fontSize: '1rem',
-    fontWeight: 'bold',
-    transition: 'background-color 0.2s',
+  sidebar: {
+    width: '280px',
+    flexShrink: 0,
   },
-  buttonSecondary: {
-    padding: '1rem 2rem',
-    backgroundColor: '#333333',
-    color: '#ffffff',
+  performerSection: {
+    flex: 1,
+    minWidth: 0,
+  },
+  footer: {
+    backgroundColor: '#1a1a1a',
+    padding: '1.5rem',
+    borderTop: `3px solid ${colors.primary}`,
+  },
+  footerContent: {
+    maxWidth: '1400px',
+    margin: '0 auto',
+    textAlign: 'center',
+  },
+  footerText: {
+    color: '#cccccc',
+    fontSize: '0.9rem',
+    marginBottom: '0.5rem',
+  },
+  footerLinks: {
+    color: '#888888',
+    fontSize: '0.85rem',
+  },
+  footerLink: {
+    color: colors.primary,
     textDecoration: 'none',
-    borderRadius: '0.5rem',
-    fontSize: '1rem',
-    fontWeight: 'bold',
-    transition: 'background-color 0.2s',
   },
 };
