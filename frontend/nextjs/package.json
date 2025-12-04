@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "licenses": "npx license-checker --json --out licenses.json",
+    "licenses:summary": "npx license-checker --summary"
   },
   "dependencies": {
     "next": "^13.5.0",
